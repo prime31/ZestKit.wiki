@@ -15,7 +15,7 @@ splineTween.setDelay( 0.5f )
 ```
 
 
-Taking the same example above but loading the spline from one create with the visual editor:
+Taking the same example above but loading the spline from one created with the visual editor:
 
 ```csharp
 // create a new Spline with an asset stored in the StreamingAssets folder
