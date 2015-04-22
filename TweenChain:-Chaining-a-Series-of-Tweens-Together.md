@@ -3,8 +3,8 @@ The TweenChain class lets you run a series of tweens one after the other. In the
 
 ```csharp
 var chain = new TweenChain();
-chain.appendTween( quad.localScaleTo( 0.5f, new Vector3( 2f, 2f, 2f ) ).setLoops( LoopType.PingPong ) )
-	.appendTween( quad.eulersTo( 1f, new Vector3( 0f, 0f, 180f ) ).setLoops( LoopType.PingPong ) )
+chain.appendTween( quad.ZKlocalScaleTo( 0.5f, new Vector3( 2f, 2f, 2f ) ).setLoops( LoopType.PingPong ) )
+	.appendTween( quad.ZKeulersTo( 1f, new Vector3( 0f, 0f, 180f ) ).setLoops( LoopType.PingPong ) )
 	.setCompletionHandler( t => Debug.Log( "TweenChain done: " + t ) )
 	.start();
 ```
