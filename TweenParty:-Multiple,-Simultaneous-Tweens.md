@@ -6,7 +6,7 @@ Here is an example of a TweenParty animating a color and a position with a ping-
 
 ```csharp
 var party = new TweenParty( 0.5f );
-party.addTween( quad.GetComponent<Renderer>().material.ZKcolorTo( Color.black ) );
+party.addTween( quadMaterial.ZKcolorTo( Color.black ) );
 party.addTween( quad.ZKpositionTo( new Vector3( 7f, 4f ) ) );
 party.setEaseType( EaseType.QuartOut )
 	.setLoops( LoopType.PingPong )
