@@ -1,1 +1,1 @@
-Welcome to the ZestKit wiki! Use the links on the right to check out the various pages.
+Welcome to the ZestKit wiki! Use the links on the right to check out the various pages and get acquainted with ZestKit's usage.
