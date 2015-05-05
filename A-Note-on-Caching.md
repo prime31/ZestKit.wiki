@@ -17,7 +17,7 @@ QuickCache<ColorTween>.warmCache( 15 );
 
 ### QuickCache is There For You
 
-As an added benefit, you can use QuickCache to caching any objects at all. It is not limited to ZestKit classes. That being said, it is a tiny class that is a bit limited in scope. It requires that the class being cached has a parameterless constructor. The API is simple so feel free to use it to cache anything at all. Example usage with a custom class is below.
+As an added benefit, you can use QuickCache to cache any objects at all. It is not limited to ZestKit classes. That being said, it is a tiny class that is limited in scope so don't go trying to stick ParticleSystems in there! It requires that the class being cached has a parameterless constructor. The API is simple so feel free to use it to cache anything at all. Example usage with a custom class is below.
 
 ```csharp
 public class MyClass
