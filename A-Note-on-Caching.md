@@ -1,6 +1,6 @@
 ## A Note on Caching
 
-By default, all TransformVector3Tweens are cached. These are far and away the most commonly used tweens so there is no good reason not to cache them. Caching for other tween types can be configured in the ZestKit class. There are several ZestKit.cache* bool fields that you can just flip to true and caching will occur automatically. One thing to note is that caching occurs only when you use the ZK extension methods. If you are manually creating your tweens it is up to you to pull from the cache. Fetching an item from the cache is done via the following (using FloatTween as an example): ```QuickCache<FloatTween>.pop()```
+By default, all TransformVector3Tweens are cached. These are far and away the most commonly used tweens so there is no good reason not to cache them. Caching for other tween types can be configured in the ZestKit class. There are several ZestKit.cache* bool fields that you can just flip to true and caching will occur automatically. One thing to note is that caching occurs only when you use the ZK extension methods. If you are manually creating your tweens it is up to you to pull from the cache. Fetching an item from the cache is done via the following (using FloatTween as an example): ```var tween = QuickCache<FloatTween>.pop()```
 
 
 ### Nobody Knows Your Game Better Than You!
@@ -9,9 +9,34 @@ ZestKit has a ton of flexibility baked in but when it comes down to it you know 
 
 Lets look at an example. If your game will be doing a ton of Vector2 and Color tweens you can easily prepare for the load. We did some profiling and we know that there will often be 15 simultaneous tweens of each type going on. Just call the following code sometime before you start tweening. You can of course adjust the types that are cached but we will stick to Vector2 and Color for this example.
 
-```
+```csharp
 ZestKit.cacheVector2Tweens = true;
 ZestKit.cacheColorTweens = true;
 QuickCache<Vector2Tween>.warmCache( 15 );
 QuickCache<ColorTween>.warmCache( 15 );
+```
+
+
+### QuickCache is There For You
+
+As an added benefit, you can use QuickCache to caching any objects at all. It is not limited to ZestKit classes. That being said, it is a tiny class that is a bit limited in scope. It requires that the class being cached has a parameterless constructor. The API is simple so feel free to use it to cache anything at all. Example usage with a custom class is below.
+
+```csharp
+public class MyClass
+{
+	// some properties and stuff
+
+	// the required parameterless constructor
+	public MyClass()
+	{}
+}
+
+// warm the cache
+QuickCache<MyClass>.warmCache( 3 );
+
+// fetch an item from the cache (creating a new one if necessary)
+var item = QuickCache<MyClass>.pop();
+
+// all done with item so stick it back in the cache
+QuickCache<MyClass>.push( item );
 ```
