@@ -3,7 +3,7 @@ By default, all TransformVector3Tweens are cached. These are far and away the mo
 
 ### Reusing Tweens
 
-ZestKit lets you reuse any tweens that you create in addition to caching. You can call the ```setRecycleTween``` method to tell ZestKit if you want to mark the tween for reuse. If you do so, ZestKit will not recycle the tween when it is complete. It will remove it from it's internal list and you can reuse it later by calling ```prepareForReuse``` before starting it again. Here is an example to illustrate reusing a tween:
+ZestKit lets you reuse any tweens that you create in addition to caching. You can call the ```setRecycleTween``` method to tell ZestKit if you want to mark the tween for reuse or not. If you do so, ZestKit will not recycle the tween when it is complete. It will remove it from it's internal list and you can reuse it later by calling ```prepareForReuse``` before starting it again. Here is an example to illustrate reusing a tween:
 
 
 ```csharp
