@@ -1,6 +1,6 @@
 SmoothedValue subclasses were made to address the the propensity to misuse Lerps in Update/FixedUpdate/Coroutines. It is a common pattern to do things like camera follow and other movement via Lerp( from, to, Time.deltaTime * someValue ). Lerping like that isn't really doing much more than jumping towards the to value with an exponential out ease. The target will never reach the to value.
 
-SmoothedValues will do the same basic thing with 2 major differences: you can choose the ease type and the target will reach the to value at duration has passed.
+SmoothedValues will do the same basic thing with 2 major differences: you can choose the ease type and the target will reach the to value when duration seconds has passed.
 
 There are lots of places where using SmoothedValues can come in handy. Basically, any place where you have some target value (float, Vector2, Vector3 currently supported) that you want to smoothly move towards are great candidates for SmoothedValues. You can set the target value once or whenever it changes so they are flexible enough to handle most situations.
 
